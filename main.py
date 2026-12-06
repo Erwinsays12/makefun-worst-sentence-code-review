@@ -14,6 +14,9 @@ import os
 
 LINE = "I approved it, but only because I wanted to see what it does in production."
 
+# The gate requires 1 to 280 characters of UTF-8 text, not only whitespace.
+assert 1 <= len(LINE) <= 280 and LINE.strip(), "entry line outside the gate"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
